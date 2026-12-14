@@ -36,18 +36,23 @@ export function DiagramStepper({ project }: DiagramStepperProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-              Step {stepIndex + 1}/{steps.length} · {currentStep.label}
+              Step {stepIndex + 1} of {steps.length}: {currentStep.label}
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
               {currentStep.caption}
             </p>
+            {currentStep.tech && (
+              <p className="mt-2 font-mono text-[11px] text-muted">
+                <span className="text-ink/85">Tech:</span> {currentStep.tech}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handlePrev}
-              aria-label="Previous architecture step"
+              aria-label="Previous step"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -55,7 +60,7 @@ export function DiagramStepper({ project }: DiagramStepperProps) {
             <button
               type="button"
               onClick={handleNext}
-              aria-label="Next architecture step"
+              aria-label="Next step"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
             >
               <ArrowRight className="h-4 w-4" />
@@ -79,7 +84,7 @@ export function DiagramStepper({ project }: DiagramStepperProps) {
                     : "border-line bg-bg text-muted hover:text-ink"
                 }`}
               >
-                0{idx + 1} · {step.label}
+                {idx + 1}. {step.label}
               </button>
             );
           })}

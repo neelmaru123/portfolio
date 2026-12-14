@@ -2,103 +2,119 @@ export interface DiagramStepInfo {
   id: string;
   label: string;
   caption: string;
+  tech?: string;
 }
 
 export const DIAGRAM_STEPS_BY_SLUG: Record<string, DiagramStepInfo[]> = {
   askcore: [
     {
       id: "cache",
-      label: "Query & Semantic Cache",
+      label: "Question and saved answers",
       caption:
-        "Incoming /conversations/chat queries are embedded and checked against a 2-tier Redis + pgvector semantic cache before calling an LLM.",
+        "Every incoming question is checked against saved past answers before calling an AI model.",
+      tech: "POST /conversations/chat checked against 2-tier Redis + pgvector semantic cache",
     },
     {
       id: "agent",
-      label: "LangGraph ReAct Agent",
+      label: "The AI agent decides",
       caption:
-        "On a cache miss, a LangGraph ReAct orchestrator loads conversation history, guardrails, and document inventory to select tools.",
+        "If no saved answer matches, the AI agent reviews your company's rules and picks the right tool.",
+      tech: "LangGraph ReAct orchestrator with organization-scoped safety checks and file inventory",
     },
     {
       id: "sql",
-      label: "NL-to-SQL & Reflection Loop",
+      label: "Safe database queries",
       caption:
-        "Pgvector schema retrieval picks top-K tables and foreign keys; SQL passes AST read-only guardrails with up to 2 self-correction retries.",
+        "For database questions, it finds the right tables, runs a read-only query, and retries twice if needed.",
+      tech: "pgvector schema retrieval, AST read-only SQL validation, and up to 2 self-correction retries",
     },
     {
       id: "rag",
-      label: "Async Ingestion & Hybrid RRF",
+      label: "Document search",
       caption:
-        "Celery + Redis index PDF, Office, HTML, and Drive files into pgvector + GIN; rag_search fuses query variants with Reciprocal Rank Fusion.",
+        "Files from uploads and Google Drive are indexed so the assistant can match meaning and exact keywords.",
+      tech: "Celery + Redis indexing into pgvector + GIN index; rag_search merges with Reciprocal Rank Fusion",
     },
     {
       id: "emit",
-      label: "emit_ui_blocks & Cache Write",
+      label: "Answer and save",
       caption:
-        "The agent emits structured markdown, table, or chart blocks for the UI and writes reusable answers back into the semantic cache.",
+        "The final reply streams as text, tables or charts, and gets saved so future repeats skip the AI.",
+      tech: "emit_ui_blocks (Markdown, tables, charts) persisted back to Redis + pgvector cache",
     },
   ],
   shiftly: [
     {
       id: "introspect",
-      label: "Zero-Raw-Data Introspection",
+      label: "Read the structure only",
       caption:
-        "The on-premise Docker agent inspects native catalogs across PostgreSQL, MySQL, MongoDB, Oracle, MSSQL, and files—sending only schema metadata to the control plane.",
+        "A small program inside the customer's network reads table and column names without copying raw rows.",
+      tech: "On-premise Docker agent inspects PostgreSQL, MySQL, MongoDB, Oracle, MSSQL, and files",
     },
     {
       id: "planner",
-      label: "LangGraph 9-Node AST & Validator",
+      label: "Draft and check the plan",
       caption:
-        "A 9-node LangGraph StateGraph synthesizes a strongly typed TransformationPlanAST, validated for type casts and circular FK cycles with up to 3 auto-correction loops.",
+        "The AI planner builds a step-by-step plan and checks data types and table links automatically.",
+      tech: "9-node LangGraph StateGraph produces TransformationPlanAST with up to 3 auto-correction loops",
     },
     {
       id: "hitl",
-      label: "HITL Approval & Plan Dispatch",
+      label: "Human approval",
       caption:
-        "LangGraph pauses via interrupt() for React Flow blueprint review, natural-language or manual edits, then dispatches the versioned plan across the boundary.",
+        "The system pauses so an engineer can inspect the visual plan, request changes, and approve it.",
+      tech: "LangGraph interrupt() pauses for React Flow review and natural-language or manual edits",
     },
     {
       id: "etl",
-      label: "Polars & DuckDB Streaming ETL",
+      label: "Move the data",
       caption:
-        "Inside the customer VPC, keyset pagination chunks data for deterministic Polars transforms, disk-backed DuckDB staging merges, and two-phase Pre/Post DDL.",
+        "Inside the customer's network, data streams in small batches, transforms safely, and loads into one target.",
+      tech: "Keyset pagination, Polars transforms, disk-backed DuckDB staging merges, and Pre/Post DDL",
     },
     {
       id: "telemetry",
-      label: "WebSocket Telemetry & Recovery",
+      label: "Live progress and recovery",
       caption:
-        "Monotonic checkpoints, SKIP LOCKED scheduling, and throttled telemetry stream live to the UI while RecoveryRouter handles retries and sanitized replanning.",
+        "Engineers watch live progress in the web app while automatic retries and checkpoints handle failures.",
+      tech: "Monotonic checkpoints, SKIP LOCKED scheduling, WebSocket updates, and RecoveryRouter replanning",
     },
   ],
   quoteforge: [
     {
       id: "intake",
-      label: "IndiaMART & Multi-Channel Intake",
+      label: "Collect inquiries",
       caption:
-        "Fernet-encrypted IndiaMART CRM API sync pulls buyer inquiries alongside TradeIndia, JustDial, and manual leads—deduplicated into multi-tenant PostgreSQL.",
+        "Buyer messages from IndiaMART and manual channels are pulled in safely with duplicates removed.",
+      tech: "Fernet-encrypted IndiaMART CRM API sync plus TradeIndia, JustDial, and manual leads in PostgreSQL",
     },
     {
       id: "scoring",
-      label: "LangChain + Gemini Lead Scoring",
+      label: "Score the lead",
       caption:
-        "A structured LangChain + Gemini 2.5 Flash pipeline extracts product intent, sentiment, a 0–100 lead score, and a pitch while logging token cost and latency.",
+        "AI reads each inquiry, picks out what the buyer needs, scores urgency, and suggests a reply.",
+      tech: "LangChain + Gemini 2.5 Flash structured JSON scoring (0–100) with token and latency logs",
     },
     {
       id: "matcher",
-      label: "Priority-Weighted Catalog Match",
+      label: "Match products and prices",
       caption:
-        "Deterministic keyword matching weights requested product names double over inquiry text, maps active catalog SKUs, computes 18% GST, and drafts QT quotes + replies.",
+        "The app matches requested items against the product catalog, adds 18% GST tax, and drafts a quote.",
+      tech: "Deterministic priority-weighted keyword matching (2x product name weight), 18% GST total, QT draft",
     },
     {
       id: "builder",
-      label: "Command-K Builder & Variations",
+      label: "Review and edit the quote",
       caption:
-        "Sales teams refine line items, quantities, pricing, and HTML specs in Next.js, saving modified descriptions back as reusable product variations.",
+        "Sales staff search products, adjust quantities and prices, and save custom product changes for later quotes.",
+      tech: "Next.js Command-K search, inline item edits, and reusable product variations in PostgreSQL",
     },
     {
       id: "pdf",
-      label: "Custom Templates & Branded PDF",
+      label: "Export a branded PDF",
       caption:
-        "Dynamic HTML/Tailwind placeholder templates compile item loops, HSN codes, and CGST/SGST/IGST breakdowns into one-click print-ready PDF quotations.",
+        "Saved quote templates fill in item lists and tax totals to export a clean, print-ready PDF.",
+      tech: "HTML and Tailwind placeholder templates with item loops and CGST/SGST/IGST print-ready PDF",
     },
   ],
 };

@@ -23,10 +23,11 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   badge: string;
-  oneLiner: string;
+  summary: string;
   problem: string;
-  idea: string;
-  impact: string;
+  solution: string;
+  result: string;
+  technicalDetails: string[];
   techStack: string[];
   demoUrl: string;
   githubUrl: string;
@@ -51,12 +52,23 @@ export interface ExperienceItem {
   locationOrMeta: string;
   summary: string;
   highlights: string[];
+  tech?: string[];
 }
 
 export interface NavItem {
   id: string;
   label: string;
   href: string;
+}
+
+export interface AskAnswerData {
+  id: string;
+  label: string;
+  answer: string;
+  sources: Array<{
+    label: string;
+    href: string;
+  }>;
 }
 
 /**
@@ -70,15 +82,15 @@ export const PORTFOLIO_DATA = {
     name: "Neel Maru",
     initials: "NM",
     role: "AI Product Engineer",
-    tagline: "I build production AI products that actually ship.",
-    taglineEmphasis: "actually ship.",
-    headlinePrimary: "Neel Maru",
-    headlineSecondary: "AI Product Engineer",
-    specialtyLine: "RAG · Autonomous Agents · Full-Stack",
+    tagline: "I build AI products that work in the real world.",
+    taglineEmphasis: "work in the real world.",
+    metaDescription:
+      "Neel Maru is an AI Product Engineer in India who builds AI assistants, AI agents and full-stack apps that work in the real world.",
+    specialtyLine: "AI search (RAG) · AI agents · Full-stack apps",
     rotatingBadgeText: "AVAILABLE FOR WORK • AI PRODUCT ENGINEER • ",
     heroSummary:
-      "I design and engineer low-latency RAG systems, autonomous agentic workflows, and high-concurrency full-stack applications—turning generative AI into reliable, human-centered software.",
-    availability: "Open to AI & Full-Stack Engineering roles",
+      "I build AI tools that answer questions from a company's own data, automate slow manual work, and run reliably. I work on the whole product, from the screen people see to the servers behind it.",
+    availability: "Open to AI and full-stack engineering roles",
     location: "India",
     copyrightYear: 2026,
     /**
@@ -98,56 +110,160 @@ export const PORTFOLIO_DATA = {
   },
 
   navigation: [
-    { id: "projects", label: "Work", href: "/#projects" },
+    { id: "projects", label: "Projects", href: "/#projects" },
     { id: "skills", label: "Skills", href: "/#skills" },
     { id: "experience", label: "Experience", href: "/#experience" },
     { id: "contact", label: "Contact", href: "/#contact" },
   ] satisfies NavItem[],
 
   sections: {
+    ui: {
+      skipToContent: "Skip to content",
+      menuLabel: "Menu",
+      openMenuLabel: "Open navigation menu",
+      closeMenuLabel: "Close navigation menu",
+      seeProjects: "See projects",
+      resume: "Resume",
+      githubProfile: "GitHub profile",
+      githubShort: "GitHub",
+      linkedinLabel: "LinkedIn",
+      xLabel: "X",
+      emailMe: "Email me",
+      copyEmail: "Copy email",
+      emailCopied: "Email copied",
+      copyPhone: "Copy phone",
+      phoneCopied: "Phone copied",
+      emailCopiedAnnouncement: "Email address copied to clipboard.",
+      phoneCopiedAnnouncement: "Phone number copied to clipboard.",
+      copyPhoneAriaLabel: "Copy phone number to clipboard",
+      backToTop: "Back to top",
+      switchToLightLabel: "Switch to light theme",
+      switchToDarkLabel: "Switch to dark theme",
+    },
     ask: {
-      index: "00 / Interactive",
+      index: "00 / Ask",
       title: "Ask the portfolio",
       emphasis: "portfolio",
       description:
-        "Inspect projects, architecture, stack, and availability directly from site data.",
+        "Tap a question to get a quick answer about my projects, tools and availability.",
       footnote:
-        "Scripted demo, answers come from this site's own data, not a live model.",
+        "This is a scripted demo. Answers come from this site's own content, not from a live AI model.",
+      badgeLabel: "Answers come from this site",
+      panelTitle: "Quick guide",
+      statusReady: "ready",
+      statusThinking: "looking up...",
+      statusTyping: "writing...",
+      questionPrefix: "Question:",
+      sourcesLabel: "Based on",
+      answers: [
+        {
+          id: "built",
+          label: "What have you built?",
+          answer:
+            "I've built three AI projects. Askcore answers questions from a company's data and documents. Shiftly moves data between databases without exposing private records. QuoteForge turns inquiries from online marketplaces into scored leads and PDF quotes.",
+          sources: [
+            { label: "Source: Askcore", href: "/projects/askcore" },
+            { label: "Source: Shiftly", href: "/projects/shiftly" },
+            { label: "Source: QuoteForge", href: "/projects/quoteforge" },
+          ],
+        },
+        {
+          id: "tools",
+          label: "Which tools do you use?",
+          answer:
+            "I mostly write Python and TypeScript. For AI I use LangChain, LangGraph and LlamaIndex. For apps I use Next.js and FastAPI, with PostgreSQL, Redis and Docker behind them.",
+          sources: [{ label: "Source: Skills", href: "/#skills" }],
+        },
+        {
+          id: "first",
+          label: "Which project should I look at first?",
+          answer:
+            "Start with Askcore. It shows the widest range: an AI assistant that safely queries databases, searches documents and shows its sources.",
+          sources: [
+            { label: "Source: Askcore", href: "/projects/askcore" },
+            { label: "Source: Experience", href: "/#experience" },
+          ],
+        },
+        {
+          id: "availability",
+          label: "Are you open to work?",
+          answer:
+            "Yes, I'm open to AI and full-stack engineering roles. I currently work as an AI and Software Engineer at Qrious Tech Team, and I'm based in India.",
+          sources: [
+            { label: "Source: Contact", href: "/#contact" },
+            { label: "Source: Experience", href: "/#experience" },
+          ],
+        },
+        {
+          id: "contact",
+          label: "How do I contact you?",
+          answer:
+            "The easiest way is email: nmaru094@gmail.com. You can also message me on LinkedIn or see my code on GitHub.",
+          sources: [{ label: "Source: Contact", href: "/#contact" }],
+        },
+      ] satisfies AskAnswerData[],
     },
     work: {
-      index: "01 / Selected Work",
-      title: "Selected AI Systems & Products",
-      emphasis: "Products",
+      index: "01 / Projects",
+      title: "Projects I've built",
+      emphasis: "built",
       description:
-        "Every system broken down into plain English: what was broken, what I designed to fix it, and the real-world outcome.",
+        "Each project is explained in plain English: the problem, what I built, and the result. Technical details are there if you want them.",
+      actionLabel: "See project",
     },
     skills: {
-      index: "02 / Toolbox",
-      title: "Skills & Stack",
-      emphasis: "Stack",
+      index: "02 / Skills",
+      title: "Skills and tools",
+      emphasis: "tools",
       description:
-        "The technologies I reach for to build low-latency RAG pipelines, autonomous agents, and fast full-stack products.",
-      caption: "Shipping schemas, agents & streaming UIs",
+        "The languages, tools and frameworks I use to build AI products.",
+      helper: "Tap or hover over a tool to see which projects use it.",
+      filteringPrefix: "Filtered by",
+      pinnedHint: "(selected, tap again to clear)",
+      usedInLabel: "Used in:",
+      otherToolsLabel: "Also used:",
+      emptyFallback: "Used across projects and daily work",
     },
     experience: {
       index: "03 / Background",
-      title: "Experience & Education",
-      emphasis: "Education",
-      description:
-        "From computer science fundamentals to building and shipping production AI software.",
+      title: "Experience and education",
+      emphasis: "education",
+      description: "Where I have worked and studied.",
     },
     contact: {
       index: "04 / Contact",
       title: "Let's build something practical and fast.",
       emphasis: "practical and fast.",
       description:
-        "Looking for an AI Product Engineer to ship production RAG systems, autonomous agents, or full-stack features? Reach out anytime.",
+        "Hiring for an AI or full-stack engineer? Send me an email to talk about a role or a project.",
+    },
+    caseStudy: {
+      backLabel: "Back to projects",
+      nextLabel: "Next project",
+      atAGlanceLabel: "At a glance",
+      techUsedLabel: "Tech used",
+      linksLabel: "Links",
+      liveSiteLabel: "Live site",
+      privateBadgeLabel: "Private project · Ask me for a demo",
+      askDemoLabel: "Ask for a demo",
+      repoLabel: "GitHub repository",
+      profileLabel: "GitHub profile",
+      problemHeading: "The problem",
+      solutionHeading: "What I built",
+      resultHeading: "The result",
+      metricsHeading: "Key numbers",
+      technicalHeading: "Technical details",
+      technicalEyebrow: "For engineers",
+      tocLabel: "On this page",
     },
     notFound: {
-      code: "404 · Route Not Found",
-      title: "Signal lost on this path.",
+      code: "404 · Page not found",
+      title: "This page doesn't exist.",
+      emphasis: "doesn't exist.",
       description:
-        "The requested page or case study does not exist. Explore Neel Maru's selected AI systems or return to the overview.",
+        "The link may be broken, or the page may have moved. You can go back home or look at my projects.",
+      homeLabel: "Back to home",
+      projectsLabel: "See my projects",
     },
   },
 
@@ -157,16 +273,24 @@ export const PORTFOLIO_DATA = {
       slug: "askcore",
       number: "01",
       title: "Askcore",
-      subtitle: "Enterprise Knowledge & SQL RAG Platform",
-      badge: "Qrious Tech Team · Production AI",
-      oneLiner:
-        "Ask plain-English questions across live SQL databases, company documents, and Google Drive—backed by a semantic cache, guarded SQL self-correction, and hybrid RRF retrieval.",
+      subtitle: "An AI assistant for company data and documents",
+      badge: "Work project · Qrious Tech Team",
+      summary:
+        "Ask a question in plain English and get an answer from your company's databases, files and Google Drive.",
       problem:
-        "Teams had critical data split across PostgreSQL and MySQL tables alongside uploaded PDFs, Word docs, Excel spreadsheets, HTML files, and Google Drive folders. Non-technical staff had to wait on engineers for SQL queries, while standard AI chatbots risked hallucinating numbers or running unsafe queries.",
-      idea:
-        "Built Askcore across Next.js, NestJS, and an async FastAPI engine: incoming queries check a 2-tier Redis and pgvector semantic cache before entering a LangGraph ReAct agent with org-scoped guardrails. The agent routes between an AST-validated NL-to-SQL reflection loop (pgvector schema retrieval + 2x self-correction) and a hybrid vector + GIN full-text RAG pipeline merged via Reciprocal Rank Fusion, backed by Celery and Redis indexing.",
-      impact:
-        "Eliminated manual SQL bottlenecks and unchecked AI guesses while bypassing LLM calls on recurring queries—delivering auditable, read-only database answers and grounded document citations formatted as markdown, tables, and charts.",
+        "A company's data is spread out. Some is in databases, and some is in PDFs, Word files, spreadsheets, web pages and Google Drive. Non-technical staff had to ask an engineer to write database queries (SQL) for them. Regular AI chatbots can also make up numbers or run unsafe queries.",
+      solution:
+        "I built an assistant that reads a question and decides where to look: the database or the documents. For database questions, it writes a query, checks that it is safe and read-only, and fixes its own mistakes. For document questions, it searches the files and shows where each answer came from. It also remembers answers to repeated questions, so it does not need to call the AI model again.",
+      result:
+        "People get answers without waiting for an engineer. Answers come from real data, not guesses, and database access is read-only. Answers appear as text, tables or charts, and document answers show their sources.",
+      technicalDetails: [
+        "Questions are checked against a 2-tier semantic cache (Redis and pgvector) before any AI model is called.",
+        "A LangGraph ReAct agent chooses between database tools and document search, with organization-scoped safety checks.",
+        "Database questions use pgvector schema retrieval, AST-validated read-only SQL, and up to 2 self-correction retries.",
+        "Document questions use hybrid search (vector and GIN full-text), merged with Reciprocal Rank Fusion.",
+        "Celery and Redis index PDF, Word, Excel, HTML, and Google Drive files in the background.",
+        "The stack uses Next.js, NestJS, and an async FastAPI engine with PostgreSQL and AsyncPG.",
+      ],
       techStack: [
         "Next.js",
         "FastAPI",
@@ -188,16 +312,24 @@ export const PORTFOLIO_DATA = {
       slug: "shiftly",
       number: "02",
       title: "Shiftly",
-      subtitle: "Zero-Raw-Data AI Data Migration Platform",
-      badge: "Qrious Tech Team · Agentic Systems",
-      oneLiner:
-        "Translate heterogeneous schemas and stream multi-database ETL across PostgreSQL, MySQL, MongoDB, Oracle, MSSQL, and flat files without raw data ever leaving customer VPCs.",
+      subtitle: "AI data migration that keeps your data private",
+      badge: "Work project · Qrious Tech Team",
+      summary:
+        "Combine data from different databases into one, without private records or passwords ever leaving the customer's network.",
       problem:
-        "Consolidating schemas across PostgreSQL, MySQL, MongoDB, Oracle, and MSSQL usually demands weeks of brittle migration scripts—while strict privacy rules bar sending raw customer rows or database credentials to third-party cloud tools.",
-      idea:
-        "Architected Shiftly with a split cloud control plane and on-premise Docker data plane: a 9-node LangGraph StateGraph turns metadata-only catalogs into deterministic TransformationPlanAST blueprints verified for type casts and circular FK cycles before pausing for HITL review. Inside customer infrastructure, a token-authenticated Docker agent executes keyset streaming, Polars transforms, disk-backed DuckDB merges, and two-phase DDL while streaming WebSocket telemetry back to Next.js.",
-      impact:
-        "Raw records and database credentials never cross client boundaries, while engineers visually inspect and refine plans in React Flow, monitor live row throughput, and recover from failures via monotonic checkpoints and automated replanning.",
+        "Companies often need to merge data from several kinds of databases, such as PostgreSQL, MySQL, MongoDB, Oracle and Microsoft SQL Server. This usually takes weeks of fragile custom scripts. Strict privacy rules also mean they cannot send customer records or database passwords to outside cloud tools.",
+      solution:
+        "I split the system in two. The cloud part only sees the structure of the data, such as table and column names, never the data itself. It uses AI to draft a step-by-step migration plan and checks the plan for errors. A person reviews and approves it. Then a small program running inside the customer's own network moves the data and reports live progress back to the web app.",
+      result:
+        "Private records and database passwords stay inside the customer's network. Engineers can see and edit the plan visually, watch progress live, and recover from failures automatically.",
+      technicalDetails: [
+        "A 9-node LangGraph StateGraph turns metadata-only catalogs into a typed TransformationPlanAST blueprint.",
+        "Schema checks validate type casts and circular foreign-key cycles with up to 3 auto-correction loops.",
+        "LangGraph interrupt() pauses execution so engineers can inspect and adjust the React Flow plan.",
+        "A token-authenticated Docker agent runs inside the customer's private network across PostgreSQL, MySQL, MongoDB, Oracle, MSSQL, and files.",
+        "Keyset pagination chunks, Polars transformations, disk-backed DuckDB staging merges, and two-phase Pre/Post DDL keep memory bounded.",
+        "Monotonic checkpoints, SKIP LOCKED scheduling, WebSocket telemetry, and RecoveryRouter handle live tracking and self-healing replanning.",
+      ],
       techStack: [
         "LangGraph",
         "Docker",
@@ -220,16 +352,24 @@ export const PORTFOLIO_DATA = {
       slug: "quoteforge",
       number: "03",
       title: "QuoteForge",
-      subtitle: "B2B Lead Intelligence & Industrial Quotation Engine",
-      badge: "Featured AI Project · B2B CRM & Quoting",
-      oneLiner:
-        "Syncs IndiaMART & B2B marketplace inquiries into multi-tenant PostgreSQL, scores buyer intent with LangChain + Gemini, matches catalog SKUs, and compiles GST-ready branded PDF quotations.",
+      subtitle: "AI-assisted sales leads and price quotes",
+      badge: "Featured project · Sales and quoting",
+      summary:
+        "Turns buyer inquiries from online marketplaces like IndiaMART into scored sales leads and ready-to-send PDF quotes.",
       problem:
-        "Manufacturing sales teams received unstructured inquiries across IndiaMART and manual channels—forcing engineers to deduplicate leads, score buyer urgency, search SKU pricing across catalogs, and format itemized GST estimates by hand.",
-      idea:
-        "Built QuoteForge across Next.js, async FastAPI, and Supabase PostgreSQL with tenant-isolated Fernet-encrypted IndiaMART CRM sync, LangChain + Gemini structured lead scoring and usage telemetry, a priority-weighted catalog matcher that drafts itemized QT quotes and salesperson replies, a Command-K builder with reusable product variations, and custom HTML/Tailwind PDF template compilation.",
-      impact:
-        "Eliminated repetitive manual lead triage and spreadsheet quoting—moving incoming marketplace inquiries straight to AI-scored buyer briefs, pre-matched line items with 18% GST calculations, reusable custom product specs, and print-ready branded PDF quotations.",
+        "Sales teams at manufacturing companies get messy inquiries from marketplaces like IndiaMART, a business-to-business (B2B) site in India, and other channels. Staff had to remove duplicate leads, judge which buyers were most urgent, look up product prices, and write itemized tax estimates by hand.",
+      solution:
+        "I built a web app that pulls in inquiries securely and removes duplicates. AI scores each lead and summarizes what the buyer wants. The app then matches the request to products in the catalog and drafts a quote and a reply for the salesperson. The salesperson can edit the quote and export a branded PDF.",
+      result:
+        "Sales teams no longer sort leads and build quotes by hand. Each inquiry arrives as a summary with an AI score and matched products. Tax is added at 18% GST (India's goods and services tax) for a print-ready PDF quote.",
+      technicalDetails: [
+        "IndiaMART CRM API sync encrypts tenant keys with Fernet and removes duplicates by query ID or phone and product.",
+        "LangChain with Gemini 2.5 Flash scores buyer intent from 0 to 100 and extracts structured JSON requirements.",
+        "Each AI request logs token usage, estimated cost, confidence score, and latency in PostgreSQL.",
+        "Deterministic keyword matching weights requested product names twice as high as inquiry text and computes 18% GST totals.",
+        "Sales reps edit QT draft quotes in a Command-K Next.js builder and save custom specs as reusable variations.",
+        "HTML and Tailwind templates support line-item loops and export CGST/SGST/IGST print-ready PDF quotes.",
+      ],
       techStack: [
         "Next.js",
         "FastAPI",
@@ -250,9 +390,9 @@ export const PORTFOLIO_DATA = {
   skillGroups: [
     {
       id: "ai-agents",
-      category: "AI & Agentic Systems",
+      category: "AI and AI agents",
       description:
-        "Production retrieval, schema-enforced tool calling, and multi-step orchestration.",
+        "Building AI that can look up information, use tools and complete multi-step tasks on its own.",
       items: [
         "RAG Architectures",
         "Autonomous Agents",
@@ -269,9 +409,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "frontend",
-      category: "Frontend & UX",
+      category: "Frontend",
       description:
-        "Fast, responsive interfaces built for streaming AI responses and human-in-the-loop control.",
+        "The parts of an app that people see and use, built to be fast and to show AI answers as they are written.",
       items: [
         "TypeScript",
         "JavaScript",
@@ -285,9 +425,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "backend",
-      category: "Backend & Distributed Systems",
+      category: "Backend and APIs",
       description:
-        "High-concurrency APIs, real-time telemetry, and async embedding workers.",
+        "The servers behind the app: fast data connections (APIs), live updates and background jobs that do not slow users down.",
       items: [
         "Python",
         "FastAPI",
@@ -303,9 +443,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "databases",
-      category: "Vector & Databases",
+      category: "Databases and search",
       description:
-        "Hybrid relational + vector storage for low-latency retrieval and structured state.",
+        "Storing data and searching it by meaning as well as by keywords.",
       items: [
         "PostgreSQL (pgvector)",
         "MongoDB",
@@ -316,9 +456,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "devops",
-      category: "DevOps & Infrastructure",
+      category: "Deployment and tools",
       description:
-        "Containerized local-first agents, CI/CD pipelines, and reliable cloud deployments.",
+        "Packaging apps with Docker, automating releases and running them reliably online.",
       items: ["Docker", "Git", "GitHub", "Postman", "Vercel", "Render", "CI/CD"],
     },
   ] satisfies SkillGroup[],
@@ -327,29 +467,38 @@ export const PORTFOLIO_DATA = {
     {
       id: "qrious-tech",
       period: "Nov 2025 – Present",
-      role: "AI / Software Engineer",
+      role: "AI and Software Engineer",
       organization: "Qrious Tech Team",
       type: "Experience",
-      locationOrMeta: "Production AI & Full-Stack",
+      locationOrMeta: "AI and full-stack work",
       summary:
-        "Architecting production-ready AI platforms, autonomous multi-agent workflows, and scalable data pipelines from MVP to deployment.",
+        "I build AI products for companies, from first prototype to a live release.",
       highlights: [
-        "Built Askcore, a multi-tenant NL-to-SQL and hybrid document RAG platform using pgvector, LangGraph, LangChain, LlamaIndex, FastAPI, NestJS, Celery, and Redis.",
-        "Architected Shiftly, a split control-plane and on-premise Docker ETL platform using a 9-node LangGraph planner, Polars, DuckDB staging, and WebSocket telemetry.",
+        "Built Askcore, an AI assistant that answers questions from company databases and documents, and keeps each company's data separate.",
+        "Designed Shiftly, a data migration platform that runs inside the customer's network and reports live progress.",
+      ],
+      tech: [
+        "LangGraph",
+        "FastAPI",
+        "Next.js",
+        "PostgreSQL",
+        "Docker",
+        "Celery",
+        "Redis",
+        "Polars",
+        "DuckDB",
       ],
     },
     {
       id: "darshan-university",
       period: "2022 – 2026",
-      role: "B.Tech in Computer Science Engineering",
+      role: "Bachelor of Technology (B.Tech), Computer Science and Engineering",
       organization: "Darshan University",
       type: "Education",
-      locationOrMeta: "CGPA: 8.00",
-      summary:
-        "Undergraduate computer science foundation centered on software engineering, database systems, and applied generative AI.",
+      locationOrMeta: "Grade average (CGPA) 8.00",
+      summary: "I studied software engineering, databases and applied AI.",
       highlights: [
-        "Completed B.Tech in Computer Science Engineering with an 8.00 CGPA.",
-        "Applied systems architecture and AI engineering coursework to real-world B2B automation and agentic prototypes.",
+        "Used my coursework to build business automation tools and AI agent prototypes.",
       ],
     },
   ] satisfies ExperienceItem[],

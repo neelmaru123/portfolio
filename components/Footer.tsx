@@ -64,7 +64,7 @@ export function Footer() {
         {/* Bottom Meta Row */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-xs text-muted sm:flex-row sm:items-center">
           <p>
-            &copy; {profile.copyrightYear} {profile.name} · {profile.role}
+            &copy; {profile.copyrightYear} {profile.name}, {profile.role}
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

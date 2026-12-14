@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export interface TocItem {
   id: string;
@@ -41,9 +42,9 @@ export function CaseStudyToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="Case study sections" className="space-y-1">
+    <nav aria-label="Project sections" className="space-y-1">
       <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-        On this page
+        {PORTFOLIO_DATA.sections.caseStudy.tocLabel}
       </p>
       <ul className="space-y-1 border-l border-line pl-3">
         {items.map((item) => {

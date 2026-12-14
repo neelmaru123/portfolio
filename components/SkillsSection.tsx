@@ -19,7 +19,7 @@ export function SkillsSection() {
         aside={
           <div className="max-w-md space-y-2 lg:text-right">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-              {skillGroups.length} groups · {totalTools} tools
+              {totalTools} tools in {skillGroups.length} areas
             </p>
             <p className="text-sm leading-relaxed text-muted sm:text-base">
               {sections.skills.description}

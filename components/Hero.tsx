@@ -14,13 +14,14 @@ import {
 } from "@/lib/portfolio-utils";
 
 export function Hero() {
-  const { profile, skillGroups } = PORTFOLIO_DATA;
+  const { profile, skillGroups, sections } = PORTFOLIO_DATA;
+  const { ui } = sections;
   const hasResume = isValidUrl(profile.resumeUrl);
   warnInvalidResumeUrl(profile.resumeUrl);
   const showX = !isPlaceholderXUrl(profile.socials.x);
   const githubLabel = isBareProfileUrl(profile.socials.github)
-    ? "GitHub profile"
-    : "GitHub";
+    ? ui.githubProfile
+    : ui.githubShort;
 
   const allSkills = skillGroups.flatMap((group) => group.items);
   const midpoint = Math.ceil(allSkills.length / 2);
@@ -36,7 +37,10 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
         {/* Top Meta Readout Row */}
-        <div className="mb-10 border-b border-line pb-5 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+          <span>
+            {profile.name} · {profile.role}
+          </span>
           <span>{profile.specialtyLine}</span>
         </div>
 
@@ -45,8 +49,8 @@ export function Hero() {
           {/* Left Copy & CTAs */}
           <div className="lg:col-span-7">
             <h1 className="text-ink">
-              <span className="mb-5 block font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                {profile.name} · {profile.role}
+              <span className="sr-only">
+                {profile.name}, {profile.role}:{" "}
               </span>
               <span className="text-display-hero block font-semibold">
                 <HeroWordReveal
@@ -66,7 +70,7 @@ export function Hero() {
                   href="#projects"
                   className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
                 >
-                  <span>View work</span>
+                  <span>{ui.seeProjects}</span>
                   <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </MagneticButton>
 
@@ -76,7 +80,7 @@ export function Hero() {
                     external
                     className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
                   >
-                    <span>Resume</span>
+                    <span>{ui.resume}</span>
                     <ArrowUpRight className="h-4 w-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                   </MagneticButton>
                 )}
@@ -134,7 +138,7 @@ export function Hero() {
           <div className="lg:col-span-5 lg:pl-4">
             <HeroPhotoCard
               src={profile.profileImage}
-              alt={`${profile.name} — ${profile.role}`}
+              alt={`${profile.name}: ${profile.role}`}
               name={profile.name}
               rotatingBadgeText={profile.rotatingBadgeText}
             />

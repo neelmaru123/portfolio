@@ -108,6 +108,16 @@ export function ExperienceTimeline({
                   </li>
                 ))}
               </ul>
+
+              {item.tech && item.tech.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-line pt-4">
+                  {item.tech.map((tool) => (
+                    <Chip key={tool} variant="mono">
+                      {tool}
+                    </Chip>
+                  ))}
+                </div>
+              )}
             </article>
           </div>
         ))}

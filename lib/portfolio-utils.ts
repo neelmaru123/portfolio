@@ -130,69 +130,21 @@ export interface AskQuestionItem {
 }
 
 export function getAskQuestions(): AskQuestionItem[] {
-  const { profile, projects, skillGroups, timeline } = PORTFOLIO_DATA;
-  const currentExp = timeline.find((item) => item.type === "Experience");
-  const edu = timeline.find((item) => item.type === "Education");
-  const aiSkills =
-    skillGroups.find((g) => g.id === "ai-agents")?.items.slice(0, 6).join(", ") ??
-    "";
-  const stackSummary = skillGroups
-    .map((group) => `${group.category}: ${group.items.slice(0, 4).join(", ")}`)
-    .join(" · ");
+  const { profile, sections } = PORTFOLIO_DATA;
+  const resumeSuffix = isValidUrl(profile.resumeUrl)
+    ? " My resume is linked at the top of the page."
+    : "";
 
-  const strongest = projects[0];
-  const migration = projects[1];
-  const quoteEngine = projects[2];
+  return sections.ask.answers.map((item) => {
+    if (item.id === "contact") {
+      return {
+        id: item.id,
+        label: item.label,
+        answer: `The easiest way is email: ${profile.socials.email}. You can also message me on LinkedIn or see my code on GitHub.${resumeSuffix}`,
+        sources: item.sources,
+      };
+    }
 
-  return [
-    {
-      id: "built",
-      label: "What have you built?",
-      answer: `I have built three production-focused AI systems: ${strongest.title} (${strongest.oneLiner}), ${migration.title} (${migration.oneLiner}), and ${quoteEngine.title} (${quoteEngine.oneLiner})`,
-      sources: projects.map((p) => ({
-        label: `projects/${p.slug}`,
-        href: `/projects/${p.slug}`,
-      })),
-    },
-    {
-      id: "stack",
-      label: "What's your stack?",
-      answer: `${profile.specialtyLine}. Core AI tooling includes ${aiSkills}. Across the full stack: ${stackSummary}.`,
-      sources: [
-        { label: "skills/ai-agents", href: "/#skills" },
-        { label: "skills/stack", href: "/#skills" },
-      ],
-    },
-    {
-      id: "strongest",
-      label: "What's your strongest project?",
-      answer: `${strongest.title} (${strongest.badge}): ${strongest.idea} ${strongest.impact}`,
-      sources: [
-        { label: `projects/${strongest.slug}`, href: `/projects/${strongest.slug}` },
-        ...(currentExp
-          ? [{ label: `experience/${currentExp.id}`, href: "/#experience" }]
-          : []),
-      ],
-    },
-    {
-      id: "availability",
-      label: "Are you available?",
-      answer: `${profile.availability}. Currently ${currentExp ? `${currentExp.role} at ${currentExp.organization} (${currentExp.period})` : profile.role}, based in ${profile.location}${edu ? `, with a ${edu.role} (${edu.locationOrMeta})` : ""}.`,
-      sources: [
-        { label: "profile/availability", href: "/#contact" },
-        ...(currentExp
-          ? [{ label: `experience/${currentExp.id}`, href: "/#experience" }]
-          : []),
-      ],
-    },
-    {
-      id: "contact",
-      label: "How do I contact you?",
-      answer: `Email me directly at ${profile.socials.email} or connect via LinkedIn and GitHub. ${isValidUrl(profile.resumeUrl) ? "My resume is also linked in the header and contact section." : "A live walkthrough of private systems is available on request."}`,
-      sources: [
-        { label: "contact/email", href: `mailto:${profile.socials.email}` },
-        { label: "contact/section", href: "/#contact" },
-      ],
-    },
-  ];
+    return item;
+  });
 }

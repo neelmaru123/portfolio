@@ -18,7 +18,8 @@ import { isValidUrl, warnInvalidResumeUrl } from "@/lib/portfolio-utils";
 const SECTION_IDS = ["projects", "skills", "experience", "contact"] as const;
 
 export function Navbar() {
-  const { profile, navigation } = PORTFOLIO_DATA;
+  const { profile, navigation, sections } = PORTFOLIO_DATA;
+  const { ui } = sections;
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isProjectPage = pathname.startsWith("/projects/");
@@ -226,7 +227,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 className="group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90 md:inline-flex"
               >
-                <span>Resume</span>
+                <span>{ui.resume}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             )}
@@ -235,7 +236,7 @@ export function Navbar() {
               ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={ui.openMenuLabel}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-sheet"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-line-strong hover:bg-surface-2 md:hidden"
@@ -263,7 +264,7 @@ export function Navbar() {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                {profile.name} · Menu
+                {profile.name} · {ui.menuLabel}
               </span>
               <button
                 ref={closeButtonRef}
@@ -272,7 +273,7 @@ export function Navbar() {
                   setMobileOpen(false);
                   menuButtonRef.current?.focus();
                 }}
-                aria-label="Close navigation menu"
+                aria-label={ui.closeMenuLabel}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink"
               >
                 <X className="h-5 w-5" />
@@ -336,7 +337,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink"
                 >
-                  <span>Resume</span>
+                  <span>{ui.resume}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}

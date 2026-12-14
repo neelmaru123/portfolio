@@ -32,29 +32,29 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = getSiteUrl();
-const { profile } = PORTFOLIO_DATA;
+const { profile, sections } = PORTFOLIO_DATA;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s · ${profile.name}`,
+    default: `${profile.name}: ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
-  description: profile.heroSummary,
+  description: profile.metaDescription,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: "/",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.heroSummary,
+    title: `${profile.name}: ${profile.role}`,
+    description: profile.metaDescription,
     siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.heroSummary,
+    title: `${profile.name}: ${profile.role}`,
+    description: profile.metaDescription,
   },
   robots: {
     index: true,
@@ -84,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-ink"
         >
-          Skip to content
+          {sections.ui.skipToContent}
         </a>
         <div
           aria-hidden="true"

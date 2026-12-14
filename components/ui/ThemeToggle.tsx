@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { m, useReducedMotion } from "framer-motion";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 type Theme = "dark" | "light";
 type ThemeState = Theme | "unmounted";
@@ -136,9 +137,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   };
 
   const isDark = currentTheme === "dark";
-  const label = isDark
-    ? "Switch to Paper (light) theme"
-    : "Switch to Ink (dark) theme";
+  const { switchToLightLabel, switchToDarkLabel } = PORTFOLIO_DATA.sections.ui;
+  const label = isDark ? switchToLightLabel : switchToDarkLabel;
 
   return (
     <button

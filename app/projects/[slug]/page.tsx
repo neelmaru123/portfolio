@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   ExternalLink,
   Lock,
 } from "lucide-react";
@@ -43,21 +44,21 @@ export async function generateMetadata({
   }
 
   return {
-    title: project.title,
-    description: project.oneLiner,
+    title: `${project.title}: ${project.subtitle}`,
+    description: project.summary,
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
     openGraph: {
       type: "article",
       url: `/projects/${project.slug}`,
-      title: `${project.title} — ${project.subtitle}`,
-      description: project.oneLiner,
+      title: `${project.title}: ${project.subtitle}`,
+      description: project.summary,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — ${project.subtitle}`,
-      description: project.oneLiner,
+      title: `${project.title}: ${project.subtitle}`,
+      description: project.summary,
     },
   };
 }
@@ -86,24 +87,28 @@ async function CaseStudyContent({
     notFound();
   }
 
+  const { caseStudy } = PORTFOLIO_DATA.sections;
   const nextProject = getNextProject(project.slug);
   const hasLiveDemo = isValidUrl(project.demoUrl);
   const githubLabel = isBareProfileUrl(project.githubUrl)
-    ? "GitHub profile"
-    : "GitHub repository";
+    ? caseStudy.profileLabel
+    : caseStudy.repoLabel;
 
   const hasMetrics = Boolean(project.metrics && project.metrics.length > 0);
   const hasDecisions = Boolean(
     project.decisions && project.decisions.length > 0
   );
+  const hasTechnicalDetails = Boolean(
+    project.technicalDetails.length > 0 || hasDecisions
+  );
 
   const tocItems: TocItem[] = [
-    { id: "problem", label: "01 · The Problem" },
-    { id: "approach", label: "02 · The Approach & Diagram" },
-    { id: "impact", label: "03 · The Impact" },
-    ...(hasMetrics ? [{ id: "metrics", label: "04 · Metrics" }] : []),
-    ...(hasDecisions
-      ? [{ id: "under-the-hood", label: "Under the hood" }]
+    { id: "problem", label: caseStudy.problemHeading },
+    { id: "approach", label: caseStudy.solutionHeading },
+    { id: "impact", label: caseStudy.resultHeading },
+    ...(hasMetrics ? [{ id: "metrics", label: caseStudy.metricsHeading }] : []),
+    ...(hasTechnicalDetails
+      ? [{ id: "under-the-hood", label: caseStudy.technicalHeading }]
       : []),
   ];
 
@@ -116,7 +121,7 @@ async function CaseStudyContent({
         className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5 text-accent" />
-        <span>Back to Selected Work</span>
+        <span>{caseStudy.backLabel}</span>
       </Link>
 
       {/* Header */}
@@ -135,7 +140,7 @@ async function CaseStudyContent({
           {project.subtitle}
         </p>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink sm:text-lg">
-          {project.oneLiner}
+          {project.summary}
         </p>
 
         {/* Action buttons */}
@@ -148,7 +153,7 @@ async function CaseStudyContent({
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
             >
               <ExternalLink className="h-4 w-4" />
-              <span>Live Demo</span>
+              <span>{caseStudy.liveSiteLabel}</span>
             </a>
           ) : (
             <Link
@@ -156,7 +161,7 @@ async function CaseStudyContent({
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-xs font-medium text-muted transition-colors hover:border-accent hover:text-ink"
             >
               <Lock className="h-3.5 w-3.5 text-accent" />
-              <span>Private / internal system · Walkthrough on request</span>
+              <span>{caseStudy.privateBadgeLabel}</span>
             </Link>
           )}
 
@@ -180,7 +185,7 @@ async function CaseStudyContent({
           <div className="space-y-6 rounded-3xl border border-line bg-surface p-6 lg:sticky lg:top-28">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                At a glance
+                {caseStudy.atAGlanceLabel}
               </p>
               <p className="mt-2 text-sm font-semibold text-ink">
                 {project.badge}
@@ -189,7 +194,7 @@ async function CaseStudyContent({
 
             <div className="border-t border-line pt-5">
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                Architecture Stack
+                {caseStudy.techUsedLabel}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {project.techStack.map((tech) => (
@@ -202,7 +207,7 @@ async function CaseStudyContent({
 
             <div className="border-t border-line pt-5">
               <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                Links
+                {caseStudy.linksLabel}
               </p>
               <div className="flex flex-col gap-2 text-xs">
                 {hasLiveDemo ? (
@@ -212,7 +217,7 @@ async function CaseStudyContent({
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-between rounded-xl border border-line bg-bg px-3 py-2 font-medium text-ink hover:border-accent"
                   >
-                    <span>Live Deployment</span>
+                    <span>{caseStudy.liveSiteLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
                   </a>
                 ) : (
@@ -220,7 +225,7 @@ async function CaseStudyContent({
                     href="/#contact"
                     className="inline-flex items-center justify-between rounded-xl border border-line bg-bg px-3 py-2 font-medium text-muted hover:border-accent hover:text-ink"
                   >
-                    <span>Request walkthrough</span>
+                    <span>{caseStudy.askDemoLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
                   </Link>
                 )}
@@ -247,10 +252,10 @@ async function CaseStudyContent({
         <div className="space-y-14 lg:col-span-8">
           <section id="problem" className="scroll-mt-28">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              01 / The Problem
+              01
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              What was broken
+              {caseStudy.problemHeading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
               {project.problem}
@@ -262,13 +267,13 @@ async function CaseStudyContent({
             className="scroll-mt-28 border-t border-line pt-12"
           >
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              02 / The Approach
+              02
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              System design &amp; data flow
+              {caseStudy.solutionHeading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-              {project.idea}
+              {project.solution}
             </p>
 
             <div className="mt-8">
@@ -287,14 +292,14 @@ async function CaseStudyContent({
             className="scroll-mt-28 border-t border-line pt-12"
           >
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              03 / The Impact
+              03
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              Real-world outcome
+              {caseStudy.resultHeading}
             </h2>
             <div className="mt-5 rounded-3xl border border-line bg-surface p-6 sm:p-8">
               <p className="text-base leading-relaxed text-ink sm:text-lg">
-                {project.impact}
+                {project.result}
               </p>
             </div>
           </section>
@@ -306,8 +311,11 @@ async function CaseStudyContent({
               className="scroll-mt-28 border-t border-line pt-12"
             >
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                04 / Metrics
+                04
               </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                {caseStudy.metricsHeading}
+              </h2>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {project.metrics.map((metric) => (
                   <div
@@ -324,33 +332,68 @@ async function CaseStudyContent({
             </section>
           )}
 
-          {/* Optional Under the Hood — rendered ONLY when project.decisions has data */}
-          {hasDecisions && project.decisions && (
+          {/* Collapsible Technical Details (collapsed by default) */}
+          {hasTechnicalDetails && (
             <section
               id="under-the-hood"
               className="scroll-mt-28 border-t border-line pt-12"
             >
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                Under the hood
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                Key architectural decisions
-              </h2>
-              <div className="mt-6 space-y-4">
-                {project.decisions.map((decision) => (
-                  <div
-                    key={decision.title}
-                    className="rounded-2xl border border-line bg-surface p-6"
-                  >
-                    <h3 className="text-base font-semibold text-ink">
-                      {decision.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {decision.body}
+              <details className="group rounded-3xl border border-line bg-surface p-6 sm:p-8">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+                      {caseStudy.technicalEyebrow}
                     </p>
+                    <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                      {caseStudy.technicalHeading}
+                    </h2>
                   </div>
-                ))}
-              </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-muted transition-transform duration-200 group-open:rotate-180 group-hover:border-accent group-hover:text-ink"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                </summary>
+
+                <div className="mt-6 space-y-6 border-t border-line pt-6">
+                  {project.technicalDetails.length > 0 && (
+                    <ul className="space-y-3">
+                      {project.technicalDetails.map((detail) => (
+                        <li
+                          key={detail}
+                          className="flex items-start gap-3 text-sm leading-relaxed text-ink sm:text-base"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                          />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {hasDecisions && project.decisions && (
+                    <div className="space-y-4 border-t border-line pt-5">
+                      {project.decisions.map((decision) => (
+                        <div
+                          key={decision.title}
+                          className="rounded-2xl border border-line bg-bg p-5"
+                        >
+                          <h3 className="text-base font-semibold text-ink">
+                            {decision.title}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            {decision.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
             </section>
           )}
         </div>
@@ -366,13 +409,13 @@ async function CaseStudyContent({
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                Next case study · {nextProject.number}
+                {caseStudy.nextLabel}
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent sm:text-4xl">
                 {nextProject.title}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted">
-                {nextProject.oneLiner}
+                {nextProject.summary}
               </p>
             </div>
 

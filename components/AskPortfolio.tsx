@@ -97,16 +97,16 @@ export function AskPortfolio() {
             <SignalOrb state={orbState} size="sm" />
             <div>
               <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink">
-                Signal Index · {PORTFOLIO_DATA.profile.name}
+                {ask.panelTitle} · {PORTFOLIO_DATA.profile.name}
               </p>
               <p className="font-mono text-[11px] text-muted">
-                state:{" "}
+                Status:{" "}
                 <span className="text-accent">
                   {orbState === "thinking"
-                    ? "retrieving..."
+                    ? ask.statusThinking
                     : orbState === "answering"
-                      ? "streaming..."
-                      : "ready"}
+                      ? ask.statusTyping
+                      : ask.statusReady}
                 </span>
               </p>
             </div>
@@ -114,7 +114,7 @@ export function AskPortfolio() {
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-[11px] text-muted">
             <Sparkles className="h-3 w-3 text-accent" />
-            Deterministic RAG Readout
+            {ask.badgeLabel}
           </span>
         </div>
 
@@ -147,7 +147,7 @@ export function AskPortfolio() {
         {/* Streamed Answer Region */}
         <div className="mt-6 rounded-2xl border border-line bg-bg p-5 sm:p-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-            Prompt — {activeQuestion.label}
+            {ask.questionPrefix} {activeQuestion.label}
           </p>
 
           <div
@@ -168,7 +168,7 @@ export function AskPortfolio() {
           {isDoneStreaming && (
             <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
               <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                Sources
+                {ask.sourcesLabel}
               </span>
               {activeQuestion.sources.map((src) => {
                 const isMail = src.href.startsWith("mailto:");

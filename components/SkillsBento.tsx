@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Bot, Database, Layout, Server, Wrench } from "lucide-react";
-import type { ProjectItem, SkillGroup } from "@/data/portfolio";
+import { PORTFOLIO_DATA, type ProjectItem, type SkillGroup } from "@/data/portfolio";
 import { getProjectsForSkill } from "@/lib/portfolio-utils";
 
 interface SkillsBentoProps {
@@ -30,6 +30,7 @@ const BENTO_SPAN_CLASSES: Record<string, string> = {
 export function SkillsBento({ skillGroups, projects }: SkillsBentoProps) {
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [locked, setLocked] = useState(false);
+  const { skills: skillsText } = PORTFOLIO_DATA.sections;
 
   const matchedProjects = activeSkill
     ? getProjectsForSkill(activeSkill, projects)
@@ -68,12 +69,12 @@ export function SkillsBento({ skillGroups, projects }: SkillsBentoProps) {
         <span className="font-mono text-xs text-muted">
           {activeSkill ? (
             <>
-              Filtering by{" "}
+              {skillsText.filteringPrefix}{" "}
               <span className="font-semibold text-accent">{activeSkill}</span>
-              {locked ? " (pinned — tap again to clear)" : ""}
+              {locked ? ` ${skillsText.pinnedHint}` : ""}
             </>
           ) : (
-            "Hover, focus, or tap any tool to trace where it runs in production"
+            skillsText.helper
           )}
         </span>
 
@@ -185,7 +186,7 @@ export function SkillsBento({ skillGroups, projects }: SkillsBentoProps) {
                 <div className="mt-5 border-t border-line pt-3 font-mono text-xs text-muted">
                   {matchedProjects.length > 0 ? (
                     <p>
-                      <span className="text-accent">Used in:</span>{" "}
+                      <span className="text-accent">{skillsText.usedInLabel}</span>{" "}
                       {matchedProjects.map((project, idx) => (
                         <span key={project.id}>
                           <Link
@@ -200,8 +201,8 @@ export function SkillsBento({ skillGroups, projects }: SkillsBentoProps) {
                     </p>
                   ) : (
                     <p>
-                      <span className="text-accent">Role:</span> Core engineering
-                      workflow &amp; runtime tooling
+                      <span className="text-accent">{skillsText.otherToolsLabel}</span>{" "}
+                      {skillsText.emptyFallback}
                     </p>
                   )}
                 </div>

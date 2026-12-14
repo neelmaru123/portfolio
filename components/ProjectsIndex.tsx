@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ProjectArchitectureDiagram } from "@/components/diagrams/ProjectArchitectureDiagram";
 
 interface ProjectsIndexProps {
@@ -14,6 +15,7 @@ interface ProjectsIndexProps {
 export function ProjectsIndex({ projects }: ProjectsIndexProps) {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { actionLabel } = PORTFOLIO_DATA.sections.work;
 
   return (
     <>
@@ -117,10 +119,10 @@ export function ProjectsIndex({ projects }: ProjectsIndexProps) {
                             {project.subtitle}
                           </p>
                           <p className="text-base leading-relaxed text-muted">
-                            {project.oneLiner}
+                            {project.summary}
                           </p>
                           <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ink">
-                            Open case study
+                            {actionLabel}
                             <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
                           </span>
                         </div>
@@ -176,7 +178,7 @@ export function ProjectsIndex({ projects }: ProjectsIndexProps) {
                 </h3>
 
                 <p className="text-sm leading-relaxed text-muted">
-                  {project.oneLiner}
+                  {project.summary}
                 </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -192,7 +194,7 @@ export function ProjectsIndex({ projects }: ProjectsIndexProps) {
                   </div>
 
                   <span className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs uppercase tracking-wider text-accent">
-                    Case Study
+                    {actionLabel}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

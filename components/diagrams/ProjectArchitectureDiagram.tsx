@@ -165,24 +165,24 @@ function AskcoreSvg({
     <svg
       viewBox="0 0 880 340"
       role="img"
-      aria-label="Askcore real production workflow: semantic cache, LangGraph ReAct orchestrator, guarded NL-to-SQL reflection loop, hybrid RRF RAG, and emit_ui_blocks"
+      aria-label="Diagram showing how Askcore turns a question into an answer by checking saved answers, then searching databases and documents."
       className="h-auto w-full select-none"
     >
-      {/* 1. User Query -> Semantic Cache */}
+      {/* 1. Your question -> Saved answers */}
       <PacketTrack
         points={[
-          [128, 71],
-          [168, 71],
+          [140, 71],
+          [162, 71],
         ]}
         animateActive={animateActive}
         duration={1.6}
         highlighted={isStep(0)}
       />
 
-      {/* 2. Semantic Cache Hit Bypass -> emit_ui_blocks */}
+      {/* 2. Saved answer hit bypass -> Answer */}
       <PacketTrack
         points={[
-          [300, 58],
+          [304, 58],
           [786, 58],
           [786, 156],
         ]}
@@ -192,11 +192,11 @@ function AskcoreSvg({
         highlighted={isStep(0) || isStep(4)}
       />
 
-      {/* 3. Semantic Cache Miss -> LangGraph ReAct */}
+      {/* 3. No saved match -> AI agent */}
       <PacketTrack
         points={[
-          [234, 98],
-          [234, 156],
+          [233, 100],
+          [233, 156],
         ]}
         animateActive={animateActive}
         delay={0.4}
@@ -204,12 +204,12 @@ function AskcoreSvg({
         highlighted={isStep(0) || isStep(1)}
       />
 
-      {/* 4. ReAct -> SQL Branch */}
+      {/* 4. AI agent -> Database branch */}
       <PacketTrack
         points={[
-          [300, 174],
-          [324, 174],
-          [324, 145],
+          [304, 174],
+          [326, 174],
+          [326, 145],
           [348, 145],
         ]}
         animateActive={animateActive}
@@ -219,7 +219,7 @@ function AskcoreSvg({
       />
       <PacketTrack
         points={[
-          [484, 145],
+          [486, 145],
           [522, 145],
         ]}
         animateActive={animateActive}
@@ -227,7 +227,7 @@ function AskcoreSvg({
         duration={1.6}
         highlighted={isStep(2)}
       />
-      {/* SQL Reflection Retry Loop */}
+      {/* Query retry loop */}
       <PacketTrack
         points={[
           [630, 116],
@@ -253,12 +253,12 @@ function AskcoreSvg({
         highlighted={isStep(2) || isStep(4)}
       />
 
-      {/* 5. ReAct -> RAG / Ingestion Branch */}
+      {/* 5. AI agent -> Documents branch */}
       <PacketTrack
         points={[
-          [300, 204],
-          [324, 204],
-          [324, 247],
+          [304, 204],
+          [326, 204],
+          [326, 247],
           [348, 247],
         ]}
         animateActive={animateActive}
@@ -268,7 +268,7 @@ function AskcoreSvg({
       />
       <PacketTrack
         points={[
-          [484, 247],
+          [486, 247],
           [522, 247],
         ]}
         animateActive={animateActive}
@@ -278,7 +278,7 @@ function AskcoreSvg({
       />
       <PacketTrack
         points={[
-          [666, 247],
+          [668, 247],
           [690, 247],
           [690, 204],
           [712, 204],
@@ -298,16 +298,16 @@ function AskcoreSvg({
         fontSize="10"
         fontFamily="var(--font-mono)"
       >
-        SEMANTIC CACHE HIT (BYPASS LLM)
+        SAVED ANSWER FOUND (SKIPS AI)
       </text>
       <text
-        x="252"
+        x="246"
         y="132"
         fill="var(--muted)"
         fontSize="9.5"
         fontFamily="var(--font-mono)"
       >
-        MISS
+        NO MATCH
       </text>
       <text
         x="594"
@@ -317,7 +317,7 @@ function AskcoreSvg({
         fontSize="9.5"
         fontFamily="var(--font-mono)"
       >
-        2x SQL SELF-CORRECTION
+        UP TO 2 QUERY FIXES
       </text>
       <text
         x="440"
@@ -327,49 +327,49 @@ function AskcoreSvg({
         fontSize="10"
         fontFamily="var(--font-mono)"
       >
-        ASYNC CELERY + REDIS INDEXING · PGVECTOR HNSW + GIN · READ-ONLY AST VALIDATION
+        BACKGROUND FILE INDEXING · MEANING &amp; KEYWORD SEARCH · SAFE READ-ONLY QUERIES
       </text>
 
       {/* Nodes */}
       <DiagramNode
-        x={18}
+        x={14}
         y={42}
-        w={110}
+        w={126}
         h={58}
-        title="User Query"
-        subtitle="FastAPI /chat"
+        title="Your question"
+        subtitle="Sent to the server"
         highlighted={isStep(0)}
         dimmed={hasFilter && !isStep(0)}
       />
       <DiagramNode
-        x={168}
+        x={162}
         y={42}
-        w={132}
+        w={142}
         h={58}
-        title="Semantic Cache"
-        subtitle="Redis · pgvector"
+        title="Saved answers"
+        subtitle="Reused if similar"
         highlighted={isStep(0)}
         dimmed={hasFilter && !isStep(0)}
       />
       <DiagramNode
-        x={168}
+        x={162}
         y={156}
-        w={132}
+        w={142}
         h={66}
-        title="LangGraph ReAct"
-        subtitle="Guardrails · Tools"
+        title="AI agent"
+        subtitle="Picks the right tool"
         highlighted={isStep(1)}
         dimmed={hasFilter && !isStep(1)}
       />
 
-      {/* SQL Branch */}
+      {/* Database Branch */}
       <DiagramNode
         x={348}
         y={116}
-        w={136}
+        w={138}
         h={58}
-        title="Schema Vector"
-        subtitle="Top-K Tables · FK"
+        title="Find tables"
+        subtitle="Picks relevant data"
         highlighted={isStep(2)}
         dimmed={hasFilter && !isStep(2)}
       />
@@ -378,30 +378,30 @@ function AskcoreSvg({
         y={116}
         w={144}
         h={58}
-        title="SQL Guardrail"
-        subtitle="AST · Read-Only DB"
+        title="Safety check"
+        subtitle="Read-only queries"
         highlighted={isStep(2)}
         dimmed={hasFilter && !isStep(2)}
       />
 
-      {/* RAG Branch */}
+      {/* Document Search Branch */}
       <DiagramNode
         x={348}
         y={218}
-        w={136}
+        w={138}
         h={58}
-        title="Celery + Redis"
-        subtitle="Docs & Drive Sync"
+        title="File indexing"
+        subtitle="Docs and Drive"
         highlighted={isStep(3)}
         dimmed={hasFilter && !isStep(3)}
       />
       <DiagramNode
         x={522}
         y={218}
-        w={144}
+        w={146}
         h={58}
-        title="Hybrid RRF"
-        subtitle="pgvector + GIN"
+        title="Document search"
+        subtitle="Meaning and keywords"
         highlighted={isStep(3)}
         dimmed={hasFilter && !isStep(3)}
       />
@@ -412,8 +412,8 @@ function AskcoreSvg({
         y={156}
         w={148}
         h={66}
-        title="emit_ui_blocks"
-        subtitle="MD · Table · Chart"
+        title="Answer"
+        subtitle="Text, table or chart"
         accentFill={isStep(4)}
         highlighted={isStep(4)}
         dimmed={hasFilter && !isStep(4)}
@@ -436,14 +436,14 @@ function ShiftlySvg({
     <svg
       viewBox="0 0 880 340"
       role="img"
-      aria-label="Shiftly split control plane and customer VPC Docker data plane architecture diagram"
+      aria-label="Diagram showing how Shiftly plans a database migration in the cloud while moving all private data inside the customer's own network."
       className="h-auto w-full select-none"
     >
-      {/* Left Zone: Control Plane (Cloud · Metadata Only) */}
+      {/* Left Zone: Cloud Planner (Structure Only) */}
       <rect
-        x="18"
+        x="14"
         y="18"
-        width="350"
+        width="354"
         height="304"
         rx="16"
         fill="var(--surface)"
@@ -452,20 +452,20 @@ function ShiftlySvg({
         strokeWidth="1"
       />
       <text
-        x="34"
+        x="28"
         y="40"
         fill="var(--muted)"
         fontSize="10.5"
         fontFamily="var(--font-mono)"
       >
-        CONTROL PLANE (METADATA ONLY)
+        CLOUD PLANNER (STRUCTURE ONLY)
       </text>
 
-      {/* Right Zone: Customer VPC (On-Premise Data Plane) */}
+      {/* Right Zone: Customer Network (Private) */}
       <rect
         x="424"
         y="18"
-        width="438"
+        width="440"
         height="304"
         rx="16"
         fill="var(--surface)"
@@ -475,13 +475,13 @@ function ShiftlySvg({
         strokeDasharray="6 4"
       />
       <text
-        x="442"
+        x="440"
         y="40"
         fill="var(--accent)"
         fontSize="10.5"
         fontFamily="var(--font-mono)"
       >
-        CUSTOMER VPC (DOCKER DATA PLANE)
+        CUSTOMER NETWORK (PRIVATE)
       </text>
 
       {/* Dashed Vertical Boundary & Privacy Guard Label */}
@@ -495,7 +495,7 @@ function ShiftlySvg({
         strokeDasharray="5 5"
       />
 
-      {/* Step 0: Docker Agent reads native source catalogs */}
+      {/* Step 0: Local agent reads source structure */}
       <PacketTrack
         points={[
           [616, 106],
@@ -507,13 +507,13 @@ function ShiftlySvg({
         highlighted={isStep(0)}
       />
 
-      {/* Step 0 -> 1: Metadata-only AST crosses boundary to LangGraph Planner */}
+      {/* Step 0 -> 1: Structure metadata crosses boundary to AI planner */}
       <PacketTrack
         points={[
-          [442, 152],
+          [440, 152],
           [374, 152],
           [374, 114],
-          [356, 114],
+          [354, 114],
         ]}
         animateActive={animateActive}
         delay={0.3}
@@ -521,11 +521,11 @@ function ShiftlySvg({
         highlighted={isStep(0) || isStep(1)}
       />
 
-      {/* Step 1: LangGraph 9-node StateGraph <-> Schema Validator auto-correct loop */}
+      {/* Step 1: AI planner <-> Plan checker loop */}
       <PacketTrack
         points={[
-          [268, 134],
-          [268, 198],
+          [266, 134],
+          [266, 198],
         ]}
         animateActive={animateActive}
         delay={0.5}
@@ -534,8 +534,8 @@ function ShiftlySvg({
       />
       <PacketTrack
         points={[
-          [300, 198],
-          [300, 134],
+          [298, 198],
+          [298, 134],
         ]}
         animateActive={animateActive}
         delay={0.8}
@@ -543,11 +543,11 @@ function ShiftlySvg({
         highlighted={isStep(1)}
       />
 
-      {/* Step 2: HITL review loop & approved Plan AST dispatch across boundary */}
+      {/* Step 2: Human review loop & approved plan dispatched across boundary */}
       <PacketTrack
         points={[
-          [180, 96],
-          [212, 96],
+          [190, 96],
+          [208, 96],
         ]}
         animateActive={animateActive}
         delay={0.6}
@@ -556,10 +556,10 @@ function ShiftlySvg({
       />
       <PacketTrack
         points={[
-          [180, 118],
-          [194, 118],
-          [194, 184],
-          [442, 184],
+          [190, 118],
+          [199, 118],
+          [199, 184],
+          [440, 184],
         ]}
         animateActive={animateActive}
         delay={0.9}
@@ -567,10 +567,10 @@ function ShiftlySvg({
         highlighted={isStep(2)}
       />
 
-      {/* Step 3: Local Keyset + Polars ETL -> DuckDB staging & Pre/Post DDL target */}
+      {/* Step 3: Local agent moves data from source to target database */}
       <PacketTrack
         points={[
-          [582, 162],
+          [584, 162],
           [600, 162],
           [600, 114],
           [616, 114],
@@ -592,7 +592,7 @@ function ShiftlySvg({
       />
       <PacketTrack
         points={[
-          [582, 180],
+          [584, 180],
           [600, 180],
           [600, 228],
           [616, 228],
@@ -603,13 +603,13 @@ function ShiftlySvg({
         highlighted={isStep(3)}
       />
 
-      {/* Step 4: Throttled telemetry & checkpoint state -> Recovery & WebSocket UI */}
+      {/* Step 4: Live progress & recovery updates back to Web app */}
       <PacketTrack
         points={[
           [512, 196],
           [512, 272],
-          [106, 272],
-          [106, 258],
+          [108, 272],
+          [108, 258],
         ]}
         animateActive={animateActive}
         delay={1.4}
@@ -618,8 +618,8 @@ function ShiftlySvg({
       />
       <PacketTrack
         points={[
-          [106, 198],
-          [106, 134],
+          [108, 198],
+          [108, 134],
         ]}
         animateActive={animateActive}
         delay={1.6}
@@ -628,10 +628,10 @@ function ShiftlySvg({
       />
       <PacketTrack
         points={[
-          [180, 224],
+          [190, 224],
           [202, 224],
           [202, 108],
-          [212, 108],
+          [208, 108],
         ]}
         animateActive={animateActive}
         delay={1.8}
@@ -641,9 +641,9 @@ function ShiftlySvg({
 
       {/* Boundary pill overlays so dashed line stays crisp behind labels */}
       <rect
-        x="346"
+        x="342"
         y="141"
-        width="100"
+        width="108"
         height="18"
         rx="9"
         fill="var(--bg)"
@@ -658,13 +658,13 @@ function ShiftlySvg({
         fontSize="8.5"
         fontFamily="var(--font-mono)"
       >
-        METADATA AST
+        STRUCTURE ONLY
       </text>
 
       <rect
-        x="348"
+        x="344"
         y="175"
-        width="96"
+        width="104"
         height="18"
         rx="9"
         fill="var(--bg)"
@@ -679,7 +679,7 @@ function ShiftlySvg({
         fontSize="8.5"
         fontFamily="var(--font-mono)"
       >
-        SIGNED PLAN
+        APPROVED PLAN
       </text>
 
       <rect
@@ -701,59 +701,59 @@ function ShiftlySvg({
         fontWeight="600"
         fontFamily="var(--font-mono)"
       >
-        RAW DATA NEVER CROSSES
+        RAW DATA NEVER LEAVES
       </text>
 
-      {/* Control Plane Nodes */}
+      {/* Cloud Planner Nodes */}
       <DiagramNode
-        x={32}
+        x={26}
         y={74}
-        w={148}
+        w={164}
         h={60}
-        title="Next.js & FastAPI"
-        subtitle="React Flow · HITL · WS"
+        title="Web app"
+        subtitle="Review and live progress"
         highlighted={isStep(0) || isStep(2) || isStep(4)}
         dimmed={hasFilter && !isStep(0) && !isStep(2) && !isStep(4)}
       />
       <DiagramNode
-        x={212}
+        x={208}
         y={74}
-        w={144}
+        w={146}
         h={60}
-        title="LangGraph Planner"
-        subtitle="9-node AST & Gemini"
+        title="AI planner"
+        subtitle="Drafts the plan"
         highlighted={isStep(1) || isStep(2)}
         dimmed={hasFilter && !isStep(1) && !isStep(2)}
       />
       <DiagramNode
-        x={212}
+        x={208}
         y={198}
-        w={144}
+        w={146}
         h={60}
-        title="Schema Validator"
-        subtitle="Feasibility & FK DFS"
+        title="Plan checker"
+        subtitle="Finds errors early"
         highlighted={isStep(1)}
         dimmed={hasFilter && !isStep(1)}
       />
       <DiagramNode
-        x={32}
+        x={26}
         y={198}
-        w={148}
+        w={164}
         h={60}
-        title="Recovery & DAG"
-        subtitle="SKIP LOCKED · Replan"
+        title="Recovery"
+        subtitle="Retries and re-plans"
         highlighted={isStep(4)}
         dimmed={hasFilter && !isStep(4)}
       />
 
-      {/* Customer VPC Data Plane Nodes */}
+      {/* Customer Network Nodes */}
       <DiagramNode
-        x={442}
+        x={440}
         y={136}
-        w={140}
+        w={144}
         h={60}
-        title="Docker Agent"
-        subtitle="Token · Checkpoints"
+        title="Local agent"
+        subtitle="Runs in your network"
         highlighted={isStep(0) || isStep(2) || isStep(3) || isStep(4)}
         dimmed={
           hasFilter && !isStep(0) && !isStep(2) && !isStep(3) && !isStep(4)
@@ -764,8 +764,8 @@ function ShiftlySvg({
         y={74}
         w={232}
         h={60}
-        title="Sources & Polars ETL"
-        subtitle="PG · MySQL · Mongo · Oracle"
+        title="Source data"
+        subtitle="Your databases"
         highlighted={isStep(0) || isStep(3)}
         dimmed={hasFilter && !isStep(0) && !isStep(3)}
       />
@@ -774,8 +774,8 @@ function ShiftlySvg({
         y={198}
         w={232}
         h={60}
-        title="DuckDB & Target DB"
-        subtitle="Disk merge · Pre/Post DDL"
+        title="Target database"
+        subtitle="Final merged data"
         accentFill={isStep(3)}
         highlighted={isStep(3)}
         dimmed={hasFilter && !isStep(3)}
@@ -798,25 +798,25 @@ function QuoteForgeSvg({
     <svg
       viewBox="0 0 880 340"
       role="img"
-      aria-label="QuoteForge architecture: encrypted IndiaMART intake, LangChain and Gemini lead scoring, priority catalog matcher, Command-K builder with product variations, and branded GST PDF export"
+      aria-label="Diagram showing how QuoteForge collects marketplace inquiries, scores leads with AI, matches catalog products, lets staff review quotes, and exports PDFs."
       className="h-auto w-full select-none"
     >
-      {/* 1. Intake -> FastAPI & PostgreSQL */}
+      {/* 1. Inquiries -> Secure storage */}
       <PacketTrack
         points={[
-          [154, 180],
-          [192, 180],
+          [162, 180],
+          [194, 180],
         ]}
         animateActive={animateActive}
         duration={1.8}
         highlighted={isStep(0)}
       />
 
-      {/* 2. FastAPI <-> LangChain + Gemini Scoring */}
+      {/* 2. Secure storage <-> AI lead scoring */}
       <PacketTrack
         points={[
-          [246, 148],
-          [246, 92],
+          [248, 148],
+          [248, 92],
         ]}
         animateActive={animateActive}
         delay={0.25}
@@ -825,8 +825,8 @@ function QuoteForgeSvg({
       />
       <PacketTrack
         points={[
-          [278, 92],
-          [278, 148],
+          [280, 92],
+          [280, 148],
         ]}
         animateActive={animateActive}
         delay={0.5}
@@ -834,7 +834,7 @@ function QuoteForgeSvg({
         highlighted={isStep(1)}
       />
 
-      {/* 3. Scored Lead -> Priority Catalog Matcher */}
+      {/* 3. Scored lead -> Product match */}
       <PacketTrack
         points={[
           [334, 180],
@@ -846,11 +846,11 @@ function QuoteForgeSvg({
         highlighted={isStep(1) || isStep(2)}
       />
 
-      {/* 4. Catalog & Templates -> Priority Matcher */}
+      {/* 4. Product catalog -> Product match */}
       <PacketTrack
         points={[
-          [446, 92],
-          [446, 148],
+          [444, 92],
+          [444, 148],
         ]}
         animateActive={animateActive}
         delay={0.8}
@@ -858,11 +858,11 @@ function QuoteForgeSvg({
         highlighted={isStep(2)}
       />
 
-      {/* 5. Draft Quote + Reply -> Command-K Builder */}
+      {/* 5. Draft quote + reply -> Quote editor */}
       <PacketTrack
         points={[
-          [520, 180],
-          [558, 180],
+          [516, 180],
+          [554, 180],
         ]}
         animateActive={animateActive}
         delay={0.95}
@@ -870,11 +870,11 @@ function QuoteForgeSvg({
         highlighted={isStep(2) || isStep(3)}
       />
 
-      {/* 6. Custom variation saved back to Catalog */}
+      {/* 6. Custom variation saved back to catalog */}
       <PacketTrack
         points={[
-          [596, 148],
-          [596, 92],
+          [594, 148],
+          [594, 92],
         ]}
         animateActive={animateActive}
         delay={1.1}
@@ -882,11 +882,11 @@ function QuoteForgeSvg({
         highlighted={isStep(3)}
       />
 
-      {/* 7. Builder -> Branded PDF */}
+      {/* 7. Quote editor -> PDF quote */}
       <PacketTrack
         points={[
-          [704, 180],
-          [742, 180],
+          [700, 180],
+          [738, 180],
         ]}
         animateActive={animateActive}
         delay={1.2}
@@ -894,12 +894,12 @@ function QuoteForgeSvg({
         highlighted={isStep(3) || isStep(4)}
       />
 
-      {/* 8. HTML Template Compiler -> Branded PDF */}
+      {/* 8. Saved template -> PDF quote */}
       <PacketTrack
         points={[
           [620, 62],
-          [801, 62],
-          [801, 148],
+          [800, 62],
+          [800, 148],
         ]}
         animateActive={animateActive}
         delay={1.35}
@@ -915,17 +915,17 @@ function QuoteForgeSvg({
         fontSize="10"
         fontFamily="var(--font-mono)"
       >
-        INDIAMART SYNC → LANGCHAIN SCORING → PRIORITY MATCHING → CMD+K BUILDER → BRANDED PDF
+        COLLECT INQUIRIES → SCORE LEAD → MATCH PRODUCTS → EDIT QUOTE → EXPORT PDF
       </text>
 
-      {/* Upper Nodes: AI Scoring + Catalog & Variations/Templates */}
+      {/* Upper Nodes: AI lead scoring + Product catalog */}
       <DiagramNode
         x={176}
         y={32}
         w={178}
         h={60}
-        title="LangChain & Gemini"
-        subtitle="Score · Pitch · UsageLog"
+        title="AI lead scoring"
+        subtitle="Score and summary"
         highlighted={isStep(1)}
         dimmed={hasFilter && !isStep(1)}
       />
@@ -934,60 +934,60 @@ function QuoteForgeSvg({
         y={32}
         w={210}
         h={60}
-        title="Catalog & Templates"
-        subtitle="SKUs · Variations · HTML"
+        title="Product catalog"
+        subtitle="Items and templates"
         highlighted={isStep(2) || isStep(3) || isStep(4)}
         dimmed={hasFilter && !isStep(2) && !isStep(3) && !isStep(4)}
       />
 
       {/* Main 5 Pipeline Stages */}
       <DiagramNode
-        x={18}
+        x={16}
         y={148}
-        w={136}
+        w={146}
         h={64}
-        title="Lead Channels"
-        subtitle="IndiaMART · Manual"
+        title="Inquiries"
+        subtitle="IndiaMART and manual"
         highlighted={isStep(0)}
         dimmed={hasFilter && !isStep(0)}
       />
       <DiagramNode
-        x={192}
+        x={194}
         y={148}
-        w={142}
+        w={140}
         h={64}
-        title="FastAPI & PG"
-        subtitle="Dedup · Fernet keys"
+        title="Secure storage"
+        subtitle="Removes duplicates"
         highlighted={isStep(0) || isStep(1)}
         dimmed={hasFilter && !isStep(0) && !isStep(1)}
       />
       <DiagramNode
         x={372}
         y={148}
-        w={148}
+        w={144}
         h={64}
-        title="Catalog Matcher"
-        subtitle="2x weight · 18% GST"
+        title="Product match"
+        subtitle="Prices and tax"
         highlighted={isStep(2)}
         dimmed={hasFilter && !isStep(2)}
       />
       <DiagramNode
-        x={558}
+        x={554}
         y={148}
         w={146}
         h={64}
-        title="Quote Builder"
-        subtitle="Cmd+K · Variations"
+        title="Quote editor"
+        subtitle="Edit and reuse items"
         highlighted={isStep(3)}
         dimmed={hasFilter && !isStep(3)}
       />
       <DiagramNode
-        x={742}
+        x={738}
         y={148}
-        w={118}
+        w={124}
         h={64}
-        title="Branded PDF"
-        subtitle="GST Print Export"
+        title="PDF quote"
+        subtitle="Ready to send"
         accentFill={isStep(4)}
         highlighted={isStep(4)}
         dimmed={hasFilter && !isStep(4)}

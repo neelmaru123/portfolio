@@ -25,7 +25,7 @@ export default function Home() {
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.role,
-    description: profile.heroSummary,
+    description: profile.metaDescription,
     url: siteUrl,
     email: `mailto:${profile.socials.email}`,
     image: `${siteUrl}${profile.profileImage}`,
@@ -46,7 +46,7 @@ export default function Home() {
           },
         }
       : {}),
-    knowsAbout: skillGroups.flatMap((group) => group.items).slice(0, 14),
+    knowsAbout: skillGroups.flatMap((group) => group.items),
   };
 
   return (

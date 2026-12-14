@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getProjectBySlug } from "@/lib/portfolio-utils";
 
-export const alt = "Case study architecture preview";
+export const alt = `${PORTFOLIO_DATA.profile.name}: Project overview`;
 export const size = {
   width: 1200,
   height: 630,
@@ -19,6 +19,7 @@ export default async function ProjectOpenGraphImage({
 
   const title = project?.title ?? PORTFOLIO_DATA.profile.name;
   const subtitle = project?.subtitle ?? PORTFOLIO_DATA.profile.role;
+  const summary = project?.summary ?? PORTFOLIO_DATA.profile.metaDescription;
   const number = project?.number ?? "00";
   const badge = project?.badge ?? PORTFOLIO_DATA.profile.specialtyLine;
   const stack = (project?.techStack ?? []).slice(0, 4);
@@ -82,7 +83,7 @@ export default async function ProjectOpenGraphImage({
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div
             style={{
               fontSize: "64px",
@@ -94,7 +95,19 @@ export default async function ProjectOpenGraphImage({
           >
             {title}
           </div>
-          <div style={{ fontSize: "30px", color: "#9A9AA0" }}>{subtitle}</div>
+          <div style={{ fontSize: "30px", color: "#ECEAE4", opacity: 0.88 }}>
+            {subtitle}
+          </div>
+          <div
+            style={{
+              fontSize: "21px",
+              lineHeight: 1.35,
+              color: "#9A9AA0",
+              maxWidth: "960px",
+            }}
+          >
+            {summary}
+          </div>
         </div>
 
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>

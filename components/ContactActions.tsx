@@ -14,15 +14,16 @@ import {
 } from "@/lib/portfolio-utils";
 
 export function ContactActions() {
-  const { profile } = PORTFOLIO_DATA;
+  const { profile, sections } = PORTFOLIO_DATA;
+  const { ui } = sections;
   const [copiedType, setCopiedType] = useState<"email" | "phone" | null>(null);
 
   const hasResume = isValidUrl(profile.resumeUrl);
   warnInvalidResumeUrl(profile.resumeUrl);
   const showX = !isPlaceholderXUrl(profile.socials.x);
   const githubLabel = isBareProfileUrl(profile.socials.github)
-    ? "GitHub profile"
-    : "GitHub";
+    ? ui.githubProfile
+    : ui.githubShort;
 
   const handleCopy = async (type: "email" | "phone", value: string) => {
     try {
@@ -44,7 +45,7 @@ export function ContactActions() {
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
         >
           <Mail className="h-4 w-4" />
-          <span>Email me</span>
+          <span>{ui.emailMe}</span>
         </MagneticButton>
 
         <button
@@ -55,12 +56,12 @@ export function ContactActions() {
           {copiedType === "email" ? (
             <>
               <Check className="h-4 w-4 text-accent" />
-              <span>Email copied</span>
+              <span>{ui.emailCopied}</span>
             </>
           ) : (
             <>
               <Copy className="h-4 w-4 text-muted" />
-              <span>Copy email</span>
+              <span>{ui.copyEmail}</span>
             </>
           )}
         </button>
@@ -69,18 +70,18 @@ export function ContactActions() {
         <button
           type="button"
           onClick={() => handleCopy("phone", profile.socials.phone)}
-          aria-label="Copy phone number to clipboard"
+          aria-label={ui.copyPhoneAriaLabel}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
         >
           {copiedType === "phone" ? (
             <>
               <Check className="h-4 w-4 text-accent" />
-              <span>Phone copied</span>
+              <span>{ui.phoneCopied}</span>
             </>
           ) : (
             <>
               <Phone className="h-4 w-4 text-muted" />
-              <span>Copy phone</span>
+              <span>{ui.copyPhone}</span>
             </>
           )}
         </button>
@@ -92,7 +93,7 @@ export function ContactActions() {
             rel="noopener noreferrer"
             className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent"
           >
-            <span>Resume</span>
+            <span>{ui.resume}</span>
             <ArrowUpRight className="h-4 w-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
           </a>
         )}
@@ -101,9 +102,9 @@ export function ContactActions() {
       {/* Screen reader live announcement for clipboard state */}
       <span className="sr-only" aria-live="polite">
         {copiedType === "email"
-          ? "Email address copied to clipboard."
+          ? ui.emailCopiedAnnouncement
           : copiedType === "phone"
-            ? "Phone number copied to clipboard."
+            ? ui.phoneCopiedAnnouncement
             : ""}
       </span>
 
@@ -116,7 +117,7 @@ export function ContactActions() {
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-accent"
         >
           <LinkedInIcon className="h-3.5 w-3.5" />
-          <span>LinkedIn</span>
+          <span>{ui.linkedinLabel}</span>
           <ArrowUpRight className="h-3 w-3 text-muted" />
         </a>
 
@@ -139,7 +140,7 @@ export function ContactActions() {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-accent"
           >
             <XIcon className="h-3.5 w-3.5" />
-            <span>X</span>
+            <span>{ui.xLabel}</span>
             <ArrowUpRight className="h-3 w-3 text-muted" />
           </a>
         )}
@@ -162,7 +163,7 @@ export function BackToTopButton() {
       }
       className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-ink sm:min-h-0"
     >
-      <span>Back to top</span>
+      <span>{PORTFOLIO_DATA.sections.ui.backToTop}</span>
       <ArrowUp className="h-3.5 w-3.5" />
     </button>
   );

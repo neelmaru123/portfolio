@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
-export const alt = `${PORTFOLIO_DATA.profile.name} — ${PORTFOLIO_DATA.profile.role}`;
+export const alt = `${PORTFOLIO_DATA.profile.name}: ${PORTFOLIO_DATA.profile.role}`;
 export const size = {
   width: 1200,
   height: 630,
