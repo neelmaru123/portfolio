@@ -6,8 +6,19 @@ export interface SocialLinks {
   x: string;
 }
 
+export interface ProjectDecision {
+  title: string;
+  body: string;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
 export interface ProjectItem {
   id: string;
+  slug: string;
   number: string;
   title: string;
   subtitle: string;
@@ -19,6 +30,9 @@ export interface ProjectItem {
   techStack: string[];
   demoUrl: string;
   githubUrl: string;
+  cover?: string;
+  decisions?: ProjectDecision[];
+  metrics?: ProjectMetric[];
 }
 
 export interface SkillGroup {
@@ -39,6 +53,12 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
+export interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+}
+
 /**
  * Replace this constant with your actual Google Drive share link
  * (e.g. "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing").
@@ -51,12 +71,16 @@ export const PORTFOLIO_DATA = {
     initials: "NM",
     role: "AI Product Engineer",
     tagline: "I build production AI products that actually ship.",
+    taglineEmphasis: "actually ship.",
     headlinePrimary: "Neel Maru",
     headlineSecondary: "AI Product Engineer",
+    specialtyLine: "RAG · Autonomous Agents · Full-Stack",
+    rotatingBadgeText: "AVAILABLE FOR WORK • AI PRODUCT ENGINEER • ",
     heroSummary:
       "I design and engineer low-latency RAG systems, autonomous agentic workflows, and high-concurrency full-stack applications—turning generative AI into reliable, human-centered software.",
     availability: "Open to AI & Full-Stack Engineering roles",
     location: "India",
+    copyrightYear: 2026,
     /**
      * Single profile photo path (used ONLY once in the Hero section).
      * Replace public/images/profile.jpg with your real photo.
@@ -73,52 +97,114 @@ export const PORTFOLIO_DATA = {
     } satisfies SocialLinks,
   },
 
+  navigation: [
+    { id: "projects", label: "Work", href: "/#projects" },
+    { id: "skills", label: "Skills", href: "/#skills" },
+    { id: "experience", label: "Experience", href: "/#experience" },
+    { id: "contact", label: "Contact", href: "/#contact" },
+  ] satisfies NavItem[],
+
+  sections: {
+    ask: {
+      index: "00 / Interactive",
+      title: "Ask the portfolio",
+      emphasis: "portfolio",
+      description:
+        "Inspect projects, architecture, stack, and availability directly from site data.",
+      footnote:
+        "Scripted demo, answers come from this site's own data, not a live model.",
+    },
+    work: {
+      index: "01 / Selected Work",
+      title: "Selected AI Systems & Products",
+      emphasis: "Products",
+      description:
+        "Every system broken down into plain English: what was broken, what I designed to fix it, and the real-world outcome.",
+    },
+    skills: {
+      index: "02 / Toolbox",
+      title: "Skills & Stack",
+      emphasis: "Stack",
+      description:
+        "The technologies I reach for to build low-latency RAG pipelines, autonomous agents, and fast full-stack products.",
+      caption: "Shipping schemas, agents & streaming UIs",
+    },
+    experience: {
+      index: "03 / Background",
+      title: "Experience & Education",
+      emphasis: "Education",
+      description:
+        "From computer science fundamentals to building and shipping production AI software.",
+    },
+    contact: {
+      index: "04 / Contact",
+      title: "Let's build something practical and fast.",
+      emphasis: "practical and fast.",
+      description:
+        "Looking for an AI Product Engineer to ship production RAG systems, autonomous agents, or full-stack features? Reach out anytime.",
+    },
+    notFound: {
+      code: "404 · Route Not Found",
+      title: "Signal lost on this path.",
+      description:
+        "The requested page or case study does not exist. Explore Neel Maru's selected AI systems or return to the overview.",
+    },
+  },
+
   projects: [
     {
-      id: "enterprise-iq",
+      id: "askcore",
+      slug: "askcore",
       number: "01",
-      title: "EnterpriseIQ",
+      title: "Askcore",
       subtitle: "Enterprise Knowledge & SQL RAG Platform",
       badge: "Qrious Tech Team · Production AI",
       oneLiner:
-        "Ask plain-English questions across live SQL databases and company documents—with verified, hallucination-free answers.",
+        "Ask plain-English questions across live SQL databases, company documents, and Google Drive—backed by a semantic cache, guarded SQL self-correction, and hybrid RRF retrieval.",
       problem:
-        "Teams had critical data split across PostgreSQL and MySQL tables as well as messy PDFs, Word docs, Excel spreadsheets, and HTML files. Non-technical staff had to wait on engineers for SQL queries, while standard AI chatbots risked making up wrong numbers.",
+        "Teams had critical data split across PostgreSQL and MySQL tables alongside uploaded PDFs, Word docs, Excel spreadsheets, HTML files, and Google Drive folders. Non-technical staff had to wait on engineers for SQL queries, while standard AI chatbots risked hallucinating numbers or running unsafe queries.",
       idea:
-        "Built a natural-language-to-SQL and hybrid RAG platform powered by pgvector, LangChain, and LlamaIndex with strict validation guardrails—backed by an async FastAPI, AsyncPG, Celery, and Redis pipeline that chunks and embeds complex files in the background.",
+        "Built Askcore across Next.js, NestJS, and an async FastAPI engine: incoming queries check a 2-tier Redis and pgvector semantic cache before entering a LangGraph ReAct agent with org-scoped guardrails. The agent routes between an AST-validated NL-to-SQL reflection loop (pgvector schema retrieval + 2x self-correction) and a hybrid vector + GIN full-text RAG pipeline merged via Reciprocal Rank Fusion, backed by Celery and Redis indexing.",
       impact:
-        "Eliminated manual SQL bottlenecks and unchecked AI guesses, giving teams fast streaming answers grounded in real database schemas and verified document context.",
+        "Eliminated manual SQL bottlenecks and unchecked AI guesses while bypassing LLM calls on recurring queries—delivering auditable, read-only database answers and grounded document citations formatted as markdown, tables, and charts.",
       techStack: [
         "Next.js",
         "FastAPI",
         "PostgreSQL (pgvector)",
+        "LangGraph",
+        "NestJS",
         "LangChain",
         "LlamaIndex",
         "Celery",
         "Redis",
         "AsyncPG",
       ],
-      // Replace with your live demo URL or specific repository URL when public
+      // Replace with your live demo URL when public
       demoUrl: "",
-      githubUrl: "https://github.com/neelmaru123",
+      githubUrl: "https://github.com/neelmaru123/Askcore",
     },
     {
-      id: "multi-db-migration",
+      id: "shiftly",
+      slug: "shiftly",
       number: "02",
-      title: "Autonomous Multi-DB Migration Engine",
-      subtitle: "Cross-Engine Schema Planner & Local-First Runner",
+      title: "Shiftly",
+      subtitle: "Zero-Raw-Data AI Data Migration Platform",
       badge: "Qrious Tech Team · Agentic Systems",
       oneLiner:
-        "Merge PostgreSQL, MySQL, and MongoDB databases into a single unified schema without sensitive data ever leaving client servers.",
+        "Translate heterogeneous schemas and stream multi-database ETL across PostgreSQL, MySQL, MongoDB, Oracle, MSSQL, and flat files without raw data ever leaving customer VPCs.",
       problem:
-        "Combining multiple databases across heterogeneous engines normally requires weeks of brittle migration scripts—and privacy-sensitive companies cannot send raw customer records to third-party cloud tools just to translate schemas.",
+        "Consolidating schemas across PostgreSQL, MySQL, MongoDB, Oracle, and MSSQL usually demands weeks of brittle migration scripts—while strict privacy rules bar sending raw customer rows or database credentials to third-party cloud tools.",
       idea:
-        "Designed a split cloud-and-local architecture: a LangGraph planning agent inspects only database metadata to infer dependencies and map out migration steps, while a privacy-first Docker agent executes transfers strictly on the user's machine and streams live logs via WebSockets.",
+        "Architected Shiftly with a split cloud control plane and on-premise Docker data plane: a 9-node LangGraph StateGraph turns metadata-only catalogs into deterministic TransformationPlanAST blueprints verified for type casts and circular FK cycles before pausing for HITL review. Inside customer infrastructure, a token-authenticated Docker agent executes keyset streaming, Polars transforms, disk-backed DuckDB merges, and two-phase DDL while streaming WebSocket telemetry back to Next.js.",
       impact:
-        "Zero sensitive data ever leaves client infrastructure, while engineers can review migration plans, monitor execution logs, and track progress in real time from a web UI without touching the CLI.",
+        "Raw records and database credentials never cross client boundaries, while engineers visually inspect and refine plans in React Flow, monitor live row throughput, and recover from failures via monotonic checkpoints and automated replanning.",
       techStack: [
         "LangGraph",
         "Docker",
+        "Polars",
+        "DuckDB",
+        "FastAPI",
+        "Next.js",
         "WebSockets",
         "PostgreSQL",
         "MySQL",
@@ -127,32 +213,37 @@ export const PORTFOLIO_DATA = {
         "TypeScript",
       ],
       demoUrl: "",
-      githubUrl: "https://github.com/neelmaru123",
+      githubUrl: "https://github.com/neelmaru123/Shiftly---Data-migration-platfrom",
     },
     {
-      id: "lead-to-quote",
+      id: "quoteforge",
+      slug: "quoteforge",
       number: "03",
-      title: "Autonomous Lead-to-Quote Engine",
-      subtitle: "Real-Time B2B CRM & AI Quotation Pipeline",
-      badge: "Featured AI Project · Human-in-the-Loop",
+      title: "QuoteForge",
+      subtitle: "B2B Lead Intelligence & Industrial Quotation Engine",
+      badge: "Featured AI Project · B2B CRM & Quoting",
       oneLiner:
-        "Turns messy incoming B2B buyer inquiries into catalog-matched, ready-to-send branded PDF quotes in seconds.",
+        "Syncs IndiaMART & B2B marketplace inquiries into multi-tenant PostgreSQL, scores buyer intent with LangChain + Gemini, matches catalog SKUs, and compiles GST-ready branded PDF quotations.",
       problem:
-        "Unstructured B2B inquiries arriving via IndiaMART forced sales teams to manually read buyer messages, search internal product catalogs, and assemble line-item estimates by hand.",
+        "Manufacturing sales teams received unstructured inquiries across IndiaMART and manual channels—forcing engineers to deduplicate leads, score buyer urgency, search SKU pricing across catalogs, and format itemized GST estimates by hand.",
       idea:
-        "Built a real-time IndiaMART webhook pipeline into PostgreSQL paired with an agentic intent-matching engine that maps buyer requirements against internal catalogs and drafts itemized quotes inside a Human-in-the-Loop review dashboard.",
+        "Built QuoteForge across Next.js, async FastAPI, and Supabase PostgreSQL with tenant-isolated Fernet-encrypted IndiaMART CRM sync, LangChain + Gemini structured lead scoring and usage telemetry, a priority-weighted catalog matcher that drafts itemized QT quotes and salesperson replies, a Command-K builder with reusable product variations, and custom HTML/Tailwind PDF template compilation.",
       impact:
-        "Replaced slow manual quoting with instant AI drafts that sales reps can tweak and export as branded PDF estimates in one click—cutting drafting time significantly.",
+        "Eliminated repetitive manual lead triage and spreadsheet quoting—moving incoming marketplace inquiries straight to AI-scored buyer briefs, pre-matched line items with 18% GST calculations, reusable custom product specs, and print-ready branded PDF quotations.",
       techStack: [
         "Next.js",
-        "TypeScript",
-        "Node.js",
+        "FastAPI",
         "PostgreSQL",
-        "Webhooks",
-        "AI Agents",
+        "LangChain",
+        "Gemini API",
+        "React Query",
+        "Python",
+        "TypeScript",
+        "SQLAlchemy",
+        "Tailwind CSS",
       ],
       demoUrl: "",
-      githubUrl: "https://github.com/neelmaru123",
+      githubUrl: "https://github.com/neelmaru123/QuoteForge",
     },
   ] satisfies ProjectItem[],
 
@@ -243,8 +334,8 @@ export const PORTFOLIO_DATA = {
       summary:
         "Architecting production-ready AI platforms, autonomous multi-agent workflows, and scalable data pipelines from MVP to deployment.",
       highlights: [
-        "Built EnterpriseIQ, an NL-to-SQL and hybrid document RAG platform using pgvector, LangChain, LlamaIndex, FastAPI, Celery, and Redis.",
-        "Architected an Autonomous Multi-DB Migration & Synthesis Engine with LangGraph, local-first Docker execution agents, and real-time WebSocket telemetry.",
+        "Built Askcore, a multi-tenant NL-to-SQL and hybrid document RAG platform using pgvector, LangGraph, LangChain, LlamaIndex, FastAPI, NestJS, Celery, and Redis.",
+        "Architected Shiftly, a split control-plane and on-premise Docker ETL platform using a 9-node LangGraph planner, Polars, DuckDB staging, and WebSocket telemetry.",
       ],
     },
     {

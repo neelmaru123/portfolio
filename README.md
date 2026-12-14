@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Neel Maru — AI Product Engineer Portfolio
 
-## Getting Started
+A Next.js App Router portfolio built around the **Signal** design system: dual curated themes (**Ink** dark and **Paper** light), server-rendered routes with isolated interactive leaves, interactive SVG architecture diagrams, case-study pages, and a deterministic portfolio Q&A index.
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js 16.5.1 (App Router, Turbopack, Cache Components, Partial Prefetching)
+- **UI:** React 19.3.1, Tailwind CSS v4.3.3, Lucide React
+- **Motion:** Framer Motion (`LazyMotion` + `domMax` + `m.*`), CSS View Transitions
+- **Fonts:** `Bricolage Grotesque`, `Instrument Serif`, `JetBrains Mono` via `next/font/google`
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # Start development server on http://localhost:3000
+npm run lint     # Run ESLint
+npm run build    # Create production build
+npm run start    # Serve production build locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` in production (for canonical URLs, `sitemap.xml`, `robots.txt`, and `metadataBase`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All portfolio copy, links, projects, skills, and experience live in `data/portfolio.ts`:
 
-## Learn More
+- **Profile & links:** update `RESUME_URL`, `socials.x`, `socials.github`, and profile metadata in `PORTFOLIO_DATA.profile`. Invalid or placeholder URLs are safely hidden/labeled in the UI.
+- **Portrait:** replace `public/images/profile.jpg` with your photo.
+- **Projects & case studies:** edit `PORTFOLIO_DATA.projects`. Each project automatically generates `/projects/[slug]` and its Open Graph image. Optional `cover`, `metrics`, and `decisions` fields render automatically when populated.
 
-To learn more about Next.js, take a look at the following resources:
+## Theming ("Ink" & "Paper")
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Semantic design tokens (`--bg`, `--surface`, `--surface-2`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-ink`) are defined under `html[data-theme="dark"]` and `html[data-theme="light"]` in `app/globals.css` and mapped to Tailwind CSS v4 utilities via `@theme inline`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A blocking inline script in `app/layout.tsx` sets `data-theme` from `localStorage` (falling back to `prefers-color-scheme`) before first paint to prevent theme flash, while `components/ui/ThemeToggle.tsx` persists toggles and animates transitions via the View Transitions API when supported.
